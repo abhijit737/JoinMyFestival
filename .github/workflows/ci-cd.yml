@@ -1,0 +1,44 @@
+name: JoinMyFestival CI/CD
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  backend-build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+      - name: Restore Backend
+        run: dotnet restore backend/CulturalFestivals.slnx
+      - name: Build Backend
+        run: dotnet build backend/CulturalFestivals.slnx --configuration Release --no-restore
+      - name: Run Unit Tests
+        run: dotnet test backend/tests/CulturalFestivals.UnitTests/CulturalFestivals.UnitTests.csproj --configuration Release --no-build
+
+  flutter-test-and-web-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+      - name: Flutter Pub Get
+        working-directory: frontend/cultural_festivals_app
+        run: flutter pub get
+      - name: Flutter Analyze
+        working-directory: frontend/cultural_festivals_app
+        run: flutter analyze --no-fatal-infos
+      - name: Flutter Tests
+        working-directory: frontend/cultural_festivals_app
+        run: flutter test
+      - name: Build Flutter Web
+        working-directory: frontend/cultural_festivals_app
+        run: flutter build web --release --dart-define=API_BASE_URL=${{ secrets.API_BASE_URL }}

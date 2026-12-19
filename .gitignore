@@ -1,0 +1,29 @@
+# Environment & Secrets
+.env
+*.env.*
+appsettings.Production.json
+appsettings.Staging.json
+
+# .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+local-storage/
+
+# Flutter / Dart
+.dart_tool/
+.packages
+build/
+**/android/.gradle/
+**/ios/Pods/
+**/ios/.symlinks/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,11 @@
+@CulturalFestivals.API_HostAddress = http://localhost:5211
+
+GET {{CulturalFestivals.API_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{CulturalFestivals.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

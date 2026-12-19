@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CulturalFestivals.API/CulturalFestivals.API.csproj" />
+    <Project Path="src/CulturalFestivals.Application/CulturalFestivals.Application.csproj" />
+    <Project Path="src/CulturalFestivals.Domain/CulturalFestivals.Domain.csproj" />
+    <Project Path="src/CulturalFestivals.Infrastructure/CulturalFestivals.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CulturalFestivals.UnitTests/CulturalFestivals.UnitTests.csproj" />
+  </Folder>
+</Solution>
